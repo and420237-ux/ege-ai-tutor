@@ -2,75 +2,97 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#11121a">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11111b">
 <title>EGE AI Tutor</title>
 <style>
-:root{--bg:#10111a;--panel:#191b28;--panel2:#202337;--line:#30334a;--text:#f3f2fb;--muted:#a5a6bd;--purple:#9b7bff;--blue:#629cff;--green:#61d6ae}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% 0%,#292044 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button,input,textarea{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 16px calc(90px + env(safe-area-inset-bottom))}
-header{display:flex;justify-content:space-between;align-items:center;padding:20px 2px 18px}.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--purple),var(--blue));display:grid;place-items:center;font-size:22px;font-weight:800;box-shadow:0 8px 28px #7558d955}.brand h1{font-size:18px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.avatar{width:38px;height:38px;border-radius:50%;background:#292b40;display:grid;place-items:center;color:#c9bbff}
-.hero{background:linear-gradient(125deg,#282044,#1d2945);border:1px solid #4a426d;border-radius:23px;padding:20px;position:relative;overflow:hidden}.eyebrow{font-size:11px;letter-spacing:1.3px;color:#c7baff;font-weight:700}.hero h2{font-size:29px;line-height:1.1;margin:9px 0}.hero p{margin:0;color:#c6c5dc;font-size:13px}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}.chip{font-size:11px;padding:6px 9px;border-radius:20px;background:#ffffff13;border:1px solid #ffffff20}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 12px}.section-head h3{margin:0;font-size:17px}.muted{color:var(--muted);font-size:12px}
-.progress-card,.task,.subject,.feature,.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px}.progress-card{padding:15px}.progress-top{display:flex;justify-content:space-between;align-items:center}.progress-track{height:7px;background:#303247;border-radius:20px;margin-top:12px;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--blue));transition:width .2s}
-.tasks{display:grid;gap:8px}.task{display:flex;gap:11px;align-items:center;padding:12px}.task input{accent-color:var(--purple);width:18px;height:18px}.task.done span{text-decoration:line-through;color:var(--muted)}
-.subjects{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.subject{padding:13px 11px;min-height:112px}.subject .ico{font-size:22px}.subject strong{display:block;margin-top:9px;font-size:13px}.subject small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.ru{border-top:3px solid #6da6ff}.math{border-top:3px solid #5fd5ae}.cs{border-top:3px solid #a98bff}
-.panel{padding:16px;margin-top:14px}.panel h3{margin:0 0 8px;font-size:16px}.panel p{color:var(--muted);font-size:13px;margin:0 0 12px}.primary{border:0;border-radius:12px;padding:12px 15px;color:white;font-weight:650;background:linear-gradient(100deg,#805de4,#477fe6);width:100%}.secondary{border:1px solid var(--line);background:#24263a;color:var(--text);border-radius:11px;padding:10px 12px}
-nav{position:fixed;bottom:0;left:0;right:0;padding:9px 10px calc(9px + env(safe-area-inset-bottom));background:#141520ed;border-top:1px solid #303247;backdrop-filter:blur(18px);display:flex;justify-content:center;z-index:5}nav .tabs{width:min(760px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:4px}nav button{border:0;background:none;color:var(--muted);font-size:10px;padding:5px 2px;border-radius:10px}nav button b{display:block;font-size:19px;font-weight:500;margin-bottom:2px}nav button.active{color:#c4b3ff;background:#302849}
-.view{display:none}.view.active{display:block}.field{width:100%;background:#11131e;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;margin:5px 0 12px}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#202235;padding:12px;border-radius:13px}.stat strong{display:block;font-size:21px}.stat small{color:var(--muted);font-size:10px}
-@media(min-width:600px){.app{padding-top:20px}.subjects{gap:12px}.subject{padding:17px}}
+:root{--bg:#101018;--panel:#1a1b29;--panel2:#22243a;--line:#34344c;--text:#f4f2fb;--muted:#a7a5bc;--purple:#9b7cff;--blue:#719dff;--mint:#63d8b5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:22px 20px 16px;display:flex;align-items:center;gap:12px;background:linear-gradient(110deg,#171728,#211a38)}
+.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#a58aff,#627fff);display:grid;place-items:center;font-size:24px}
+h1{font-size:20px;margin:0 0 4px}header small,.muted{color:var(--muted)}
+main{padding:18px 16px 110px;max-width:760px;margin:auto}
+.hero{background:linear-gradient(135deg,#292344,#1c2947);border:1px solid #51456e;border-radius:24px;padding:22px;margin-bottom:22px}
+.eyebrow{font-size:12px;letter-spacing:2px;color:#c5b7ff;font-weight:700}
+.hero h2{font-size:28px;margin:10px 0}.hero p{color:#cbc9dc;line-height:1.5;margin:0}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 12px}
+.section-title h2{font-size:19px;margin:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0}
+label{display:block;font-size:13px;color:#c7c4d9;margin:14px 0 7px}
+select,input,textarea{width:100%;background:#12131f;color:var(--text);border:1px solid #44435f;border-radius:12px;padding:13px;font:inherit;outline:none}
+textarea{min-height:86px;resize:vertical}
+.segment{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.segment button{background:#141522;border:1px solid #484660;color:#c9c6db;border-radius:12px;padding:12px;font:inherit}
+.segment button.active{background:#342b55;border-color:var(--purple);color:white}
+button.primary{border:0;background:linear-gradient(100deg,#8e70ef,#557fe9);color:white;border-radius:13px;padding:14px 16px;font-weight:700;font-size:15px;width:100%;margin-top:16px}
+button.secondary{background:#25263a;color:#e9e6f7;border:1px solid #45445e;border-radius:12px;padding:12px;font:inherit}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.lesson{line-height:1.55;white-space:pre-wrap}.lesson h3{margin-top:0}
+.pill{display:inline-block;border:1px solid #514c70;border-radius:99px;padding:6px 10px;font-size:12px;color:#d5ceef;margin:5px 5px 0 0}
+nav{position:fixed;bottom:0;left:0;right:0;background:#171722ee;backdrop-filter:blur(14px);border-top:1px solid #343447;display:flex;justify-content:space-around;padding:10px 5px calc(10px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;border:0;color:#aaa8bd;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:7px 10px}
+nav button.active{color:#c4aaff;background:#302849;border-radius:12px}
+nav b{font-size:19px;font-weight:500}
+.hidden{display:none!important}.notice{font-size:13px;color:#c4c0d5;line-height:1.5}.success{color:var(--mint)}
+.progress{height:8px;background:#34344b;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#9a78ff,#6798ff)}
+.task{border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0;background:#191a28}
+@media(min-width:650px){main{padding-top:26px}.hero{padding:28px}}
 </style>
 </head>
 <body>
-<div class="app">
-<header><div class="brand"><div class="logo">✦</div><div><h1>EGE AI Tutor</h1><p>Твой персональный учебный центр</p></div></div><div class="avatar">Э</div></header>
+<header><div class="logo">✦</div><div><h1>EGE AI Tutor</h1><small>Твой персональный учебный центр</small></div></header>
 <main>
-<section id="home" class="view active">
-<div class="hero"><div class="eyebrow">ТВОЯ ЦЕЛЬ · ЕГЭ 2027</div><h2>90+ баллов</h2><p>Три предмета. Один план. Последовательная подготовка.</p><div class="chips"><span class="chip">Русский язык</span><span class="chip">Профильная математика</span><span class="chip">Информатика</span></div></div>
-<div class="section-head"><h3>План на сегодня</h3><span class="muted" id="taskCount">0 из 4</span></div>
-<div class="progress-card"><div class="progress-top"><strong>Выполнение плана</strong><span class="muted" id="percent">0%</span></div><div class="progress-track"><div class="progress-fill" id="bar"></div></div></div>
-<div class="tasks" id="tasks" style="margin-top:9px"></div>
-<div class="section-head"><h3>Предметы</h3><span class="muted">Три направления</span></div>
-<div class="subjects">
-<div class="subject ru"><div class="ico">📘</div><strong>Русский язык</strong><small>Правила · практика</small></div>
-<div class="subject math"><div class="ico">∑</div><strong>Математика</strong><small>База · задачи</small></div>
-<div class="subject cs"><div class="ico">⌘</div><strong>Информатика</strong><small>Python · алгоритмы</small></div>
-</div>
-<div class="panel"><h3>Продолжить обучение</h3><p>Выбери предмет и начни занятие по схеме: объяснение → пример → самостоятельная работа → проверка.</p><button class="primary" onclick="show('tutor')">Открыть репетитора</button></div>
+<section id="home">
+ <div class="hero"><div class="eyebrow">ТВОЯ ЦЕЛЬ · ЕГЭ 2027</div><h2>90+ баллов</h2><p>Три предмета. Один план. Последовательная подготовка.</p><span class="pill">Русский язык</span><span class="pill">Профильная математика</span><span class="pill">Информатика</span></div>
+ <div class="section-title"><h2>План на сегодня</h2><span class="muted" id="count">0 из 4</span></div>
+ <div class="card"><b>Выполнение плана</b><p class="muted" id="percent">0%</p><div class="progress"><span id="bar"></span></div></div>
+ <div id="daily"></div>
+ <div class="section-title"><h2>Предметы</h2><span class="muted">Три направления</span></div>
+ <div class="row"><div class="card">📘<p><b>Русский язык</b></p><small class="muted">Правила · практика</small></div><div class="card">∑<p><b>Математика</b></p><small class="muted">База · задачи</small></div><div class="card">⌘<p><b>Информатика</b></p><small class="muted">Python · алгоритмы</small></div></div>
 </section>
-<section id="tutor" class="view">
-<div class="section-head"><h3>ИИ-репетитор</h3><span class="muted">Учебный режим</span></div>
-<div class="panel"><h3>Выбери предмет</h3><select id="subjectSelect" class="field"><option>Русский язык</option><option>Профильная математика</option><option>Информатика</option></select><label class="muted">Тема занятия</label><input id="topic" class="field" placeholder="Например: проценты или вводные слова"><button class="primary" onclick="makePrompt()">Сформировать запрос для урока</button><p id="promptOut" style="margin-top:13px"></p><button class="secondary" id="copyPrompt" style="display:none" onclick="copyPrompt()">Скопировать запрос</button></div>
-<div class="panel"><h3>Методика каждого урока</h3><p>1. Краткая диагностика · 2. Объяснение · 3. Разобранный пример · 4. Самостоятельная задача · 5. Проверка и разбор ошибок.</p></div>
+<section id="tutor" class="hidden">
+ <div class="hero"><div class="eyebrow">ИНТЕЛЛЕКТУАЛЬНЫЙ РЕПЕТИТОР</div><h2>Занятие под твой уровень</h2><p>Репетитор предлагает следующий шаг, а ты в любой момент можешь выбрать свою тему.</p></div>
+ <div class="card">
+  <div class="section-title"><h2>Режим обучения</h2></div>
+  <div class="segment"><button id="auto" class="active" onclick="setMode('auto')">Автономный</button><button id="manual" onclick="setMode('manual')">Выбираю сама</button></div>
+  <p class="notice" id="modeText">Репетитор сам определяет следующую тему по твоему уровню и истории ошибок. Ты можешь изменить выбор.</p>
+  <label for="subject">Предмет</label><select id="subject"><option>Русский язык</option><option>Профильная математика</option><option>Информатика</option></select>
+  <label for="topic">Тема занятия</label><input id="topic" placeholder="Например: производная, задание 3, Python — условия">
+  <label for="level">Текущий уровень</label><select id="level"><option>Начинаю с нуля</option><option>Базовый</option><option>Средний</option><option>Продвинутый</option></select>
+  <label for="goal">Цель занятия</label><select id="goal"><option>Понять тему и закрепить</option><option>Научиться решать задания ЕГЭ</option><option>Разобрать мои ошибки</option><option>Проверить знания тестом</option></select>
+  <label for="extra">Что важно учесть? (необязательно)</label><textarea id="extra" placeholder="Напиши, что вызывает трудности или какой формат объяснения удобнее"></textarea>
+  <button class="primary" onclick="buildPrompt()">Сформировать занятие</button>
+ </div>
+ <div id="result" class="card hidden">
+  <h2>Твоё занятие подготовлено</h2>
+  <p class="notice">Скопируй запрос и отправь его в ChatGPT, чтобы начать полноценный урок. Встроенные ответы ИИ появятся после подключения API.</p>
+  <textarea id="prompt" readonly></textarea>
+  <button class="primary" onclick="copyPrompt()">Скопировать запрос</button>
+  <p id="copyStatus" class="notice success"></p>
+ </div>
+ <div class="card"><b>Как репетитор будет вести урок</b><div class="task">1. Коротко проверит исходные знания.</div><div class="task">2. Объяснит тему по шагам и покажет пример.</div><div class="task">3. Даст задания от простого к сложному.</div><div class="task">4. Проверит ответы, объяснит ошибки и предложит повторение.</div></div>
 </section>
-<section id="schedule" class="view">
-<div class="section-head"><h3>Расписание</h3><span class="muted">Рекомендуемый день</span></div>
-<div class="panel"><div class="statgrid"><div class="stat"><strong>60</strong><small>мин · русский</small></div><div class="stat"><strong>90</strong><small>мин · математика</small></div><div class="stat"><strong>75</strong><small>мин · информатика</small></div></div><div class="stat" style="margin-top:8px"><strong>45 мин</strong><small>Разработка собственного ИИ-агента</small></div><p style="margin-top:12px">Перерывы планируй отдельно. Один день в неделю оставляй для отдыха или лёгкого повторения.</p></div>
-</section>
-<section id="materials" class="view">
-<div class="section-head"><h3>Материалы</h3></div>
-<div class="panel"><h3>Учебная база</h3><p>Здесь будут храниться конспекты, формулы, памятки и проверенные задания. Для подготовки по спецификации ЕГЭ-2027 используем актуальные документы ФИПИ.</p><button class="secondary" onclick="alert('Раздел материалов будет подключён на следующем этапе.')">Добавить материал — скоро</button></div>
-</section>
-<section id="progress" class="view">
-<div class="section-head"><h3>Мой прогресс</h3></div>
-<div class="panel"><h3>Пока собираем исходные данные</h3><p>Не будем придумывать баллы. После диагностики и занятий здесь появятся реальные результаты.</p><div class="statgrid"><div class="stat"><strong>—</strong><small>Русский</small></div><div class="stat"><strong>—</strong><small>Математика</small></div><div class="stat"><strong>—</strong><small>Информатика</small></div></div></div>
-</section>
+<section id="plan" class="hidden"><div class="section-title"><h2>План обучения</h2></div><div class="card"><p>Ежедневная структура подготовки</p><div class="task">Русский язык — 60 минут</div><div class="task">Профильная математика — 90 минут</div><div class="task">Информатика и Python — 75 минут</div><div class="task">Разработка ИИ-агента — 45 минут</div><p class="notice">Нагрузка ориентировочная. Будем корректировать её по результатам диагностики и самочувствию.</p></div></section>
+<section id="materials" class="hidden"><div class="section-title"><h2>Материалы</h2></div><div class="card"><b>Учебная база</b><p class="notice">Здесь будут собраны теория, формулы, справочники и тренировочные задания. Официальные требования будем сверять с материалами ФИПИ.</p></div></section>
+<section id="progress" class="hidden"><div class="section-title"><h2>Прогресс</h2></div><div class="card"><b>История занятий</b><p class="notice" id="history">Пока занятий нет. После первых уроков здесь появятся результаты и темы для повторения.</p></div></section>
 </main>
-</div>
-<nav><div class="tabs">
-<button class="active" data-view="home" onclick="show('home')"><b>⌂</b>Главная</button>
-<button data-view="tutor" onclick="show('tutor')"><b>✧</b>Репетитор</button>
-<button data-view="schedule" onclick="show('schedule')"><b>▦</b>План</button>
-<button data-view="materials" onclick="show('materials')"><b>▤</b>Материалы</button>
-<button data-view="progress" onclick="show('progress')"><b>◷</b>Прогресс</button>
-</div></nav>
+<nav>
+<button class="active" data-tab="home" onclick="showTab('home',this)"><b>⌂</b>Главная</button>
+<button data-tab="tutor" onclick="showTab('tutor',this)"><b>✧</b>Репетитор</button>
+<button data-tab="plan" onclick="showTab('plan',this)"><b>▦</b>План</button>
+<button data-tab="materials" onclick="showTab('materials',this)"><b>▤</b>Материалы</button>
+<button data-tab="progress" onclick="showTab('progress',this)"><b>◷</b>Прогресс</button>
+</nav>
 <script>
-const defaultTasks=["Русский язык — повторить одну тему","Математика — решить 5 базовых задач","Информатика — изучить Python","Разработка — 45 минут над агентом"];
-let taskState=JSON.parse(localStorage.getItem("egeTasks")||"null")||defaultTasks.map(()=>false);
-function renderTasks(){const el=document.getElementById("tasks");el.innerHTML="";defaultTasks.forEach((t,i)=>{const label=document.createElement("label");label.className="task"+(taskState[i]?" done":"");const cb=document.createElement("input");cb.type="checkbox";cb.checked=taskState[i];cb.onchange=()=>{taskState[i]=cb.checked;localStorage.setItem("egeTasks",JSON.stringify(taskState));renderTasks()};const span=document.createElement("span");span.textContent=t;label.append(cb,span);el.append(label)});const n=taskState.filter(Boolean).length;document.getElementById("taskCount").textContent=`${n} из 4`;document.getElementById("percent").textContent=Math.round(n/4*100)+"%";document.getElementById("bar").style.width=(n/4*100)+"%"}
-function show(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));window.scrollTo(0,0)}
-function makePrompt(){const s=document.getElementById("subjectSelect").value;const t=document.getElementById("topic").value.trim();if(!t){document.getElementById("promptOut").textContent="Сначала укажи тему занятия.";return}window.currentPrompt=`Проведи занятие по ЕГЭ-2027 по предмету «${s}», тема: «${t}». Работай по схеме: короткая диагностика, объяснение с нуля при необходимости, разобранный пример, одно самостоятельное задание без ответа заранее, затем проверка и разбор ошибки. Не выдумывай официальные критерии ФИПИ.`;document.getElementById("promptOut").textContent=window.currentPrompt;document.getElementById("copyPrompt").style.display="block"}
-function copyPrompt(){navigator.clipboard?.writeText(window.currentPrompt).then(()=>alert("Запрос скопирован. Вставь его в ChatGPT."),()=>alert(window.currentPrompt))}
-renderTasks();
+const tasks=['Русский язык — повторить одну тему','Математика — решить 5 базовых задач','Информатика — изучить Python','Разработка — 45 минут над агентом'];
+let checked=JSON.parse(localStorage.getItem('egeTasks')||'[false,false,false,false]');
+let mode='auto';
+function renderTasks(){document.getElementById('daily').innerHTML=tasks.map((t,i)=>`<div class="task"><label style="margin:0;color:var(--text)"><input type="checkbox" style="width:auto;margin-right:10px" ${checked[i]?'checked':''} onchange="toggleTask(${i},this.checked)"> ${t}</label></div>`).join('');let n=checked.filter(Boolean).length;document.getElementById('count').textContent=n+' из 4';document.getElementById('percent').textContent=Math.round(n/4*100)+'%';document.getElementById('bar').style.width=(n/4*100)+'%';}
+function toggleTask(i,v){checked[i]=v;localStorage.setItem('egeTasks',JSON.stringify(checked));renderTasks();}
+function showTab(id,btn){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+function setMode(m){mode=m;document.getElementById('auto').classList.toggle('active',m==='auto');document.getElementById('manual').classList.toggle('active',m==='manual');document.getElementById('modeText').textContent=m==='auto'?'Репетитор сам определяет следующую тему по твоему уровню и истории ошибок. Ты можешь изменить выбор.':'Ты сама выбираешь предмет и тему. Репетитор подстраивает объяснение и задания под твой уровень.';localStorage.setItem('egeMode',m);}
+function buildPrompt(){const subject=document.getElementById('subject').value,topic=document.getElementById('topic').value.trim(),level=document.getElementById('level').value,goal=document.getElementById('goal').value,extra=document.getElementById('extra').value.trim();const chosenTopic=topic|| (mode==='auto'?'Самостоятельно выбери наиболее важную следующую тему по ЕГЭ-2027 для этого предмета.':'Предложи мне выбрать конкретную тему, если без неё нельзя начать.');const p=`Ты — мой персональный репетитор EGE AI Tutor для подготовки к ЕГЭ-2027 с целью 90+ баллов.\nРежим: ${mode==='auto'?'автономный — сам выбирай следующий учебный шаг, но учитывай мои запросы':'управляемый — я выбираю темы, а ты адаптируешь обучение'}.\nПредмет: ${subject}.\nТема: ${chosenTopic}.\nМой уровень: ${level}.\nЦель занятия: ${goal}.\nДополнительные сведения: ${extra||'нет'}.\n\nПроведи занятие по структуре: 1) короткая диагностика; 2) объяснение простым языком; 3) один разобранный пример; 4) задания для самостоятельного решения по одному, не показывая ответ заранее; 5) проверка и разбор ошибок; 6) краткий итог и что повторить. Не выдумывай требования ЕГЭ: если ссылаешься на официальную структуру или критерии, отмечай необходимость сверки с актуальными материалами ФИПИ. Учитывай мои предыдущие ошибки только если я сообщила их в этом чате. Задавай по одному вопросу за раз.`;document.getElementById('prompt').value=p;document.getElementById('result').classList.remove('hidden');localStorage.setItem('egeLastSubject',subject);document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});}
+async function copyPrompt(){const el=document.getElementById('prompt');try{await navigator.clipboard.writeText(el.value);document.getElementById('copyStatus').textContent='Запрос скопирован. Открой ChatGPT и отправь его сообщением.';}catch(e){el.select();document.execCommand('copy');document.getElementById('copyStatus').textContent='Выделенный запрос скопирован. Открой ChatGPT и отправь его сообщением.';}}
+if(localStorage.getItem('egeMode'))setMode(localStorage.getItem('egeMode'));renderTasks();
 </script>
 </body></html>
